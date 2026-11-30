@@ -5,9 +5,10 @@
 default:
     @just --list
 
-# Install the server's dependencies exactly as the lockfile pins them
+# Install the server's dependencies exactly as the lockfile pins them, only when package-lock.json
+# changed since the last install (a merge that changes it makes it newer)
 install:
-    cd src/home-mind-server && npm ci
+    cd src/home-mind-server && (test node_modules/.package-lock.json -nt package-lock.json || npm ci)
 
 # Type check and tests of the server, after installing what the lockfile pins
 check: install

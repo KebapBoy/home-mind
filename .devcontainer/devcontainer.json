@@ -1,7 +1,8 @@
 // Devcontainer of this fork: stage "dev" of the Dockerfile next to this file (Node 24), the dev-kit
 // feature (Claude Code with the shared configuration, git, just, dev-kit). There is no dev server:
 // the server needs Shodh and a Home Assistant token, which do not belong in a container that runs
-// code from upstream. just check runs the type check and the tests.
+// code from upstream. Nothing is installed or started when the container starts: just check installs
+// the dependencies (just install), then runs the type check and the tests.
 //
 // The host does not use this file or the Dockerfile from the repository: copy both to
 // ~/.config/dev-kit/home-mind/.devcontainer/ and open ~/.config/dev-kit/home-mind in VS Code
@@ -40,7 +41,8 @@
     "remoteEnv": {
         "GIT_SSH_COMMAND": "ssh -i /etc/dev-kit/deploy-key -o IdentitiesOnly=yes -o UserKnownHostsFile=/etc/dev-kit/known_hosts -o StrictHostKeyChecking=yes"
     },
-    "postCreateCommand": "cd src/home-mind-server && npm ci",
+    // No ports are forwarded: there is no dev server, and a debugger's port stays in the container
+    "otherPortsAttributes": { "onAutoForward": "ignore" },
     "customizations": {
         "vscode": {
             "extensions": [
